@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | WE Competitions</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- === MINI HEADER === -->
+    <header class="scrolled">
+        <div class="container">
+            <div class="logo">
+                <i class="ph ph-trophy" style="color: var(--primary);"></i>
+                WE <span data-i18n="dash.title">Dashboard</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-i18n="dash.back_home">Back to Home</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn btn-outline" id="lang-toggle" style="margin-right: 10px;">
+                    <i class="ph ph-globe"></i> <span id="lang-text">عربي</span>
+                </button>
+                <span id="user-display"
+                    style="font-weight: bold; color: var(--accent); margin-right: 15px;">StudentName</span>
+                <button class="btn btn-outline" id="logout-btn" data-i18n="dash.logout">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main container">
+        <!-- Sidebar / Navigation -->
+        <aside class="dash-sidebar glass">
+            <div class="sidebar-user">
+                <div class="avatar"><i class="ph ph-user"></i></div>
+                <h3 id="sidebar-user-name">Loading...</h3>
+                <p id="sidebar-user-email">...</p>
+            </div>
+            <nav class="side-nav">
+                <button class="nav-item active" data-tab="overview"><i class="ph ph-gauge"></i> <span
+                        data-i18n="dash.nav_overview">Overview</span></button>
+                <button class="nav-item" data-tab="projects"><i class="ph ph-briefcase"></i> <span
+                        data-i18n="dash.nav_projects">My Projects</span></button>
+                <button class="nav-item" data-tab="ranking"><i class="ph ph-chart-bar"></i> <span
+                        data-i18n="dash.nav_ranking">Live Ranking</span></button>
+                <button class="nav-item" data-tab="certificates"><i class="ph ph-certificate"></i> <span
+                        data-i18n="dash.nav_certs">Certificates</span></button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="dash-content">
+
+            <!-- OVERVIEW TAB -->
+            <div id="tab-overview" class="tab-pane active">
+                <div class="welcome-banner glass">
+                    <h1><span data-i18n="dash.welcome">Welcome back</span>, <span id="welcome-name">Student</span>! 👋
+                    </h1>
+                    <p data-i18n="dash.welcome_subtitle">Track your competition progress and manage your submissions.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <i class="ph ph-lightning stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 id="stat-xp">0 XP</h3>
+                            <p data-i18n="dash.xp">Total Experience</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <i class="ph ph-trend-up stat-icon" style="color: #4cd137;"></i>
+                        <div class="stat-info">
+                            <h3 id="stat-rank">#--</h3>
+                            <p data-i18n="dash.rank">Global Rank</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <i class="ph ph-article stat-icon" style="color: #00a8ff;"></i>
+                        <div class="stat-info">
+                            <h3 id="stat-projects">0</h3>
+                            <p data-i18n="dash.projects_count">Projects Submitted</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity glass" style="margin-top: 30px;">
+                    <h3 data-i18n="dash.my_regs">My Registrations</h3>
+                    <div id="registration-list" class="activity-list">
+                        <!-- Injected via JS -->
+                        <p style="color: #aaa; text-align: center; padding: 20px;" data-i18n="dash.loading_regs">Loading
+                            your registrations...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS TAB -->
+            <div id="tab-projects" class="tab-pane">
+                <div class="section-header">
+                    <h2 data-i18n="dash.my_projects">My Project Submissions</h2>
+                    <button class="btn btn-primary" id="new-project-btn"><i class="ph ph-plus"></i> <span
+                            data-i18n="dash.new_submission">New Submission</span></button>
+                </div>
+
+                <div id="projects-list" class="projects-grid">
+                    <!-- Injected via JS -->
+                    <div class="glass empty-state">
+                        <i class="ph ph-folders"></i>
+                        <p data-i18n="dash.no_projects">No projects submitted yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RANKING TAB -->
+            <div id="tab-ranking" class="tab-pane">
+                <div class="section-header">
+                    <h2 data-i18n="dash.nav_ranking">Live Leaderboard</h2>
+                </div>
+                <div class="leaderboard-container glass">
+                    <div id="dash-leaderboard">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATES TAB -->
+            <div id="tab-certificates" class="tab-pane">
+                <div class="section-header">
+                    <h2 data-i18n="dash.my_certs">My Certificates</h2>
+                </div>
+                <div id="certificates-list" class="certificates-grid">
+                    <!-- Injected via JS -->
+                    <div class="glass empty-state">
+                        <i class="ph ph-seal-check"></i>
+                        <p data-i18n="dash.no_certs">Certificates will appear here once issued.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Submission Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2 data-i18n="dash.modal_project_title">Submit Your Project</h2>
+            <form id="project-submit-form">
+                <div class="form-group">
+                    <label data-i18n="dash.modal_reg">Registration</label>
+                    <select id="project-reg-id" required>
+                        <option value="" disabled selected data-i18n="dash.modal_reg_placeholder">Select your registered
+                            competition...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dash.modal_title">Project Title</label>
+                    <input type="text" id="project-title" required placeholder="e.g., Solar Powered Tracker">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dash.modal_desc">Description</label>
+                    <textarea id="project-desc" rows="4" placeholder="Briefly describe your project..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dash.modal_category">Category / Track</label>
+                    <input type="text" id="project-category" placeholder="e.g., Innovation, Coding">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dash.modal_file">Project File (PDF, Images)</label>
+                    <div class="file-upload">
+                        <input type="file" id="project-file" hidden accept=".pdf,.png,.jpg,.jpeg">
+                        <button type="button" class="btn btn-outline" id="file-trigger">
+                            <i class="ph ph-cloud-arrow-up"></i> <span data-i18n="dash.modal_choose">Choose File</span>
+                        </button>
+                        <span id="file-name" data-i18n="dash.modal_no_file">No file chosen</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="dash.modal_video">Video URL (Optional)</label>
+                    <input type="url" id="project-video" placeholder="YouTube or Drive link">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;"
+                    data-i18n="dash.modal_submit">Submit Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/certificate.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

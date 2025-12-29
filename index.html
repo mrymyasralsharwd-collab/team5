@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE School Mansoura | Competition Platform</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Icons (Phospor Icons from CDN) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div id="mouse-glow"></div>
+    <div id="scroll-progress"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <!-- === HEADER === -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="ph ph-trophy" style="color: var(--primary);"></i>
+                WE <span>Competitions</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#competitions" data-i18n="nav.competitions">Competitions</a></li>
+                    <li><a href="#leaderboard" data-i18n="nav.leaderboard">Leaderboard</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn btn-outline" id="theme-toggle" style="margin-right: 5px; padding: 8px 12px;">
+                    <i class="ph ph-moon"></i>
+                </button>
+
+                <button class="btn btn-outline" id="lang-toggle" style="margin-right: 10px;">
+                    <i class="ph ph-globe"></i> <span id="lang-text">عربي</span>
+                </button>
+
+                <!-- User Profile Section (Hidden by default) -->
+                <div id="user-section" style="display: none; align-items: center; gap: 10px;">
+                    <span id="user-name" style="font-weight: bold; color: var(--accent);"></span>
+
+                    <!-- Dashboard/Admin Button -->
+                    <button id="dashboard-btn" class="btn btn-outline"
+                        style="padding: 8px; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center;">
+                        <i class="ph ph-gauge"></i>
+                    </button>
+
+                    <button class="btn btn-outline" id="logout-btn" style="padding: 8px 15px; font-size: 0.8rem;"
+                        data-i18n="nav.logout">Logout</button>
+                </div>
+
+                <button class="btn btn-primary" id="login-btn" data-i18n="nav.login">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- === HERO SECTION === -->
+    <section class="hero" id="home">
+        <div class="hero-parallax-bg">
+            <i class="ph ph-trophy parallax-icon p-icon-1" data-speed="0.04"></i>
+            <i class="ph ph-star parallax-icon p-icon-2" data-speed="0.07"></i>
+            <i class="ph ph-lightbulb parallax-icon p-icon-3" data-speed="0.03"></i>
+            <i class="ph ph-medal parallax-icon p-icon-4" data-speed="0.06"></i>
+            <i class="ph ph-lightning parallax-icon p-icon-5" data-speed="0.05"></i>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="text-gradient"><span id="typing-text"></span><span class="typed-cursor">|</span></h1>
+                <p data-i18n="hero.subtitle">The official competition platform for WE Applied Technology School
+                    (Mansoura). Participate, Compete, and Win Prizes.</p>
+                <div class="cta-group" style="display: flex; gap: 15px;">
+                    <a href="competitions.html" class="btn btn-primary"><span data-i18n="hero.cta_explore">Explore
+                            Competitions</span> <i class="ph ph-arrow-right"></i></a>
+                    <button class="btn btn-outline" data-i18n="hero.cta_join">Join a Team</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Visual effect handled in CSS -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- === FEATURES / ABOUT === -->
+    <section class="features" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="features.title">Why Participate?</h2>
+                <p data-i18n="features.subtitle">Develop your skills and compete with the best in your field</p>
+            </div>
+            <div class="grid">
+                <div class="glass card">
+                    <i class="ph ph-code card-icon"></i>
+                    <h3 data-i18n="features.code.title">Coding Challenges</h3>
+                    <p data-i18n="features.code.desc">Competitions in programming, web development, and technical
+                        problem solving.</p>
+                </div>
+                <div class="glass card">
+                    <i class="ph ph-robot card-icon"></i>
+                    <h3 data-i18n="features.robot.title">Robotics & AI</h3>
+                    <p data-i18n="features.robot.desc">Design and program your own robot and compete in the school
+                        arena.</p>
+                </div>
+                <div class="glass card">
+                    <i class="ph ph-users-three card-icon"></i>
+                    <h3 data-i18n="features.team.title">Teams & Community</h3>
+                    <p data-i18n="features.team.desc">Build your own team and learn teamwork and leadership skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === UPCOMING COMPETITIONS === -->
+    <section id="competitions" style="padding: 50px 0;">
+        <div class="container">
+            <div class="section-title title-row">
+                <div>
+                    <h2 data-i18n="comp.title">Upcoming Competitions</h2>
+                    <p data-i18n="comp.subtitle">Don't miss the chance to register for near events</p>
+                </div>
+                <a href="#" class="view-all-link"><span data-i18n="comp.view_all">View All</span> <i
+                        class="ph ph-arrow-right"></i></a>
+            </div>
+
+            <div id="upcoming-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- === LEADERBOARD === -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="leaderboard.title">Leaderboard</h2>
+                <p data-i18n="leaderboard.subtitle">Top students and teams this season</p>
+                <div style="margin-top: 20px;">
+                    <select id="leaderboard-filter" class="glass"
+                        style="padding: 10px 20px; border-radius: 20px; border: 1px solid var(--accent); color: white; background: rgba(0,0,0,0.5); outline: none; cursor: pointer;">
+                        <option value="All" style="color: black;">All Competitions</option>
+                        <option value="Football League" style="color: black;">Football League</option>
+                        <option value="Volleyball Cup" style="color: black;">Volleyball Cup</option>
+                        <option value="Arm Wrestling" style="color: black;">Arm Wrestling</option>
+                        <option value="Chess Masters" style="color: black;">Chess Masters</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="leaderboard-container glass">
+                <div class="leaderboard-header">
+                    <span data-i18n="leaderboard.rank">Rank</span>
+                    <span data-i18n="leaderboard.name">Team / Student</span>
+                    <span data-i18n="leaderboard.points">Points</span>
+                    <span data-i18n="leaderboard.medals">Medals</span>
+                </div>
+                <!-- Leaderboard items injected via JS -->
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === FOOTER === -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand & About -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="ph ph-trophy" style="color: var(--primary);"></i>
+                        WE <span>School</span>
+                    </div>
+                    <p data-i18n="footer.desc">Empowering the next generation of tech leaders through innovation and
+                        competition.</p>
+
+                </div>
+
+                <!-- Links -->
+                <div class="footer-links">
+                    <h4 data-i18n="footer.links">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#competitions" data-i18n="nav.competitions">Competitions</a></li>
+                        <li><a href="#leaderboard" data-i18n="nav.leaderboard">Leaderboard</a></li>
+                        <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-contact">
+                    <h4 data-i18n="footer.contact">Contact Us</h4>
+                    <ul>
+                        <li>
+                            <div class="icon-box"><i class="ph ph-envelope"></i></div>
+                            <span>info@weschool.edu.eg</span>
+                        </li>
+                        <li>
+                            <div class="icon-box"><i class="ph ph-map-pin"></i></div>
+                            <span>Mansoura, Egypt</span>
+                        </li>
+                        <li>
+                            <div class="icon-box"><i class="ph ph-phone"></i></div>
+                            <span>+20 123 456 7890</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div class="footer-social">
+                    <h4 data-i18n="footer.follow">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-btn"><i class="ph ph-youtube-logo"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.rights">All Rights Reserved &copy; 2025 - WE Applied Technology School</p>
+                <div class="back-to-top">
+                    <a href="#home"><i class="ph ph-caret-up"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- === MODALS CONTAINER === -->
+    <div id="modals-container">
+
+        <!-- Registration Modal -->
+        <div id="reg-modal" class="modal">
+            <div class="modal-content glass">
+                <span class="close-modal">&times;</span>
+                <h2 data-i18n="modal.title">Register for Competition</h2>
+                <p id="modal-comp-name" style="color: var(--accent); margin-bottom: 20px;">Competition Name</p>
+
+                <form id="reg-form">
+                    <!-- Personal Information Section -->
+                    <div class="form-group">
+                        <label data-i18n="modal.fullname">Full Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="input-name" required placeholder="Ex: Ahmed Mohamed">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="modal.email">School Email</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="input-email" required placeholder="student@weschool.edu.eg">
+                        </div>
+                    </div>
+
+                    <!-- Academic Information Section -->
+                    <div class="form-group">
+                        <label data-i18n="modal.grade_label">Grade</label>
+                        <select id="input-grade" required>
+                            <option value="" disabled selected data-i18n="modal.grade.placeholder">Select your grade...
+                            </option>
+                            <option data-i18n="modal.grade.10">First Secondary</option>
+                            <option data-i18n="modal.grade.11">Second Secondary</option>
+                            <option data-i18n="modal.grade.12">Third Secondary</option>
+                        </select>
+                    </div>
+
+                    <!-- Participation Type Section -->
+                    <div class="form-group">
+                        <label data-i18n="modal.type_label">Participation Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="individual" checked>
+                                <span data-i18n="modal.type.individual">Individual</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="team">
+                                <span data-i18n="modal.type.team">Team</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Team Details (Hidden by default, shown if Team is selected) -->
+                    <div id="team-details" style="display: none;">
+                        <div class="form-group">
+                            <label data-i18n="modal.team_name">Team Name</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="input-team-name" placeholder="Ex: RoboMasters">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="modal.members">Team Members</label>
+                            <div class="input-wrapper">
+                                <textarea id="input-members" placeholder="Enter members names, one per line..."
+                                    rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- School & Supervisor Information -->
+                    <div class="form-group">
+                        <label data-i18n="modal.school">School / Organization</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="input-school" required placeholder="Ex: WE School Mansoura">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="modal.supervisor">Supervisor / Teacher</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="input-supervisor" required placeholder="Ex: Mr. Ahmed Ali">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; justify-content: center; margin-top: 30px; padding: 15px; font-size: 1rem;">
+                        <i class="ph ph-check-circle"></i>
+                        <span data-i18n="modal.submit">Confirm Registration</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Modal -->
+        <div id="admin-modal" class="modal">
+            <div class="modal-content glass" style="max-width: 800px;">
+                <span class="close-modal admin-close">&times;</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 data-i18n="admin.title">Admin Control Panel</h2>
+                    <button class="btn btn-primary" id="export-btn">
+                        <i class="ph ph-download-simple"></i> <span data-i18n="admin.export">Export Data</span>
+                    </button>
+                </div>
+
+                <div class="auth-tabs" style="margin-bottom: 15px;">
+                    <button class="auth-tab active" id="admin-tab-users" data-i18n="admin.users_tab">Users
+                        Database</button>
+                    <button class="auth-tab" id="admin-tab-regs" data-i18n="admin.regs_tab">Competition
+                        Registrations</button>
+                </div>
+
+                <!-- NEW: Admin Filter -->
+                <div id="admin-filter-container" style="margin-bottom: 15px; display: none;">
+                    <select id="admin-comp-filter" class="glass"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--accent); color: white; background: rgba(0,0,0,0.5);">
+                        <option value="All">All Competitions (الكل)</option>
+                        <option value="Football League">Football League (دوري القدم)</option>
+                        <option value="Volleyball Cup">Volleyball Cup (كرة الطائرة)</option>
+                        <option value="Arm Wrestling">Arm Wrestling (ريست)</option>
+                        <option value="Chess Masters">Chess Masters (شطرنج)</option>
+                    </select>
+                </div>
+
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table id="admin-table" style="width: 100%; border-collapse: collapse;">
+                        <thead id="admin-table-head"></thead>
+                        <tbody id="admin-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Modal -->
+        <div id="dashboard-modal" class="modal">
+            <div class="modal-content glass" style="max-width: 500px; border-top: 5px solid var(--accent);">
+                <span class="close-modal dashboard-close">&times;</span>
+                <h2 data-i18n="dash.title" style="text-align: center; margin-bottom: 5px;">Student Dashboard</h2>
+                <p id="dash-quote"
+                    style="text-align: center; font-style: italic; color: #aaa; font-size: 0.85rem; margin-bottom: 20px;">
+                    "The secret of getting ahead is getting started."</p>
+
+                <div class="stats-grid"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                    <div class="glass"
+                        style="padding: 20px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 15px;">
+                        <h3 id="dash-points"
+                            style="color: var(--accent); font-size: 2.5rem; margin: 0; text-shadow: 0 0 10px rgba(71, 118, 230, 0.3);">
+                            0</h3>
+                        <p data-i18n="dash.points"
+                            style="font-weight: bold; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">
+                            Total XP</p>
+                    </div>
+                    <div class="glass"
+                        style="padding: 20px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 15px;">
+                        <h3 id="dash-rank" style="color: #fff; font-size: 2.5rem; margin: 0;">-</h3>
+                        <p data-i18n="dash.rank"
+                            style="font-weight: bold; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">
+                            Current Rank</p>
+                    </div>
+                </div>
+
+                <div class="activity-section"
+                    style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 15px; margin-bottom: 15px;">
+                    <h3 data-i18n="dash.sim_title" style="font-size: 1.1rem; margin-bottom: 5px;"><i
+                            class="ph ph-lightning" style="color: #ffd700;"></i> Activity Simulation</h3>
+                    <p data-i18n="dash.sim_desc" style="font-size: 0.85rem; color: #aaa; margin-bottom: 15px;">Simulate
+                        match participation to test point dynamics.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" id="sim-win-btn"
+                            style="flex: 1; background: linear-gradient(135deg, #00c853, #64dd17); border: none; padding: 12px;">
+                            <i class="ph ph-trophy"></i> <span data-i18n="dash.win">Win (+50 XP)</span>
+                        </button>
+                        <button class="btn btn-outline" id="sim-lose-btn"
+                            style="flex: 1; border-color: #ff5252; color: #ff5252; padding: 12px;">
+                            <i class="ph ph-x"></i> <span data-i18n="dash.lose">Lose (+10 XP)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" id="view-cert-btn"
+                    style="width: 100%; border-color: var(--accent); color: var(--accent); padding: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="ph ph-certificate-bold" style="font-size: 1.2rem;"></i> <span
+                        data-i18n="dash.view_cert_btn">View Global Certificate</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content glass" style="max-width: 400px;">
+                <span class="close-modal auth-close">&times;</span>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" data-i18n="auth.login_tab">Login</button>
+                    <button class="auth-tab" data-tab="signup" data-i18n="auth.signup_tab">Signup</button>
+                </div>
+                <form id="login-form">
+                    <h2 data-i18n="auth.login_title" style="margin-bottom: 20px; text-align: center;">Welcome Back</h2>
+                    <div class="form-group">
+                        <label data-i18n="auth.email">Email</label>
+                        <input type="email" id="login-email" required placeholder="student@weschool.edu.eg">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="auth.password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"
+                        data-i18n="auth.login_btn">Login</button>
+                </form>
+                <form id="signup-form" style="display: none;">
+                    <h2 data-i18n="auth.signup_title" style="margin-bottom: 20px; text-align: center;">Create Account
+                    </h2>
+                    <div class="form-group">
+                        <label data-i18n="auth.fullname">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Ex: Ahmed Mohamed">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="auth.email">Email</label>
+                        <input type="email" id="signup-email" required placeholder="student@weschool.edu.eg">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="auth.password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"
+                        data-i18n="auth.signup_btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Certificate Modal -->
+        <div id="cert-modal" class="modal">
+            <div class="modal-content glass" style="max-width: 800px; padding: 20px;">
+                <span class="close-modal cert-close">&times;</span>
+                <div id="certificate-to-print">
+                    <div class="certificate-preview">
+                        <div class="cert-border-inner">
+                            <div class="cert-header">WE Applied Technology School</div>
+                            <div class="cert-title" data-i18n="cert.title">CERTIFICATE</div>
+                            <div class="cert-award" data-i18n="cert.appreciation">OF OUTSTANDING ACHIEVEMENT</div>
+                            <div class="cert-award-text" data-i18n="cert.presented_to">This record of excellence is
+                                proudly presented to:</div>
+                            <div class="cert-name" id="cert-student-name">Student Name</div>
+                            <div class="cert-comp" id="cert-competition">Competition Name</div>
+                            <div class="cert-quote" id="cert-quote">"Excellence is not a skill. It is an attitude."
+                            </div>
+                            <div class="cert-footer">
+                                <div class="cert-sign">
+                                    <span data-i18n="cert.principal">School Principal</span>
+                                </div>
+                                <div class="cert-stamp">WE</div>
+                                <div class="cert-sign">
+                                    <span data-i18n="cert.date">Date</span>
+                                    <span id="cert-date">2025-12-22</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="download-cert-pdf-btn" style="width: 100%; justify-content: center;"
+                    data-i18n="cert.print">
+                    <i class="ph ph-download-simple"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
